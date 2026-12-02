@@ -15,27 +15,34 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16161a;--fg:#ececea;--card:#222228;--mut:#999;--acc:#6c9bff;--btn:#33333a;--op:#2b3a63;--jp:#5a4020;--un:#24462f}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#16161a;--fg:#ececea;--card:#222228;--mut:#999;--acc:#6c9bff;--btn:#33333a;--op:#2b3a63;--jp:#5a4020;--un:#24462f}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Hiragino Sans","Yu Gothic",sans-serif}
-main{max-width:520px;margin:0 auto;padding:10px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,"Hiragino Sans","Yu Gothic",sans-serif}
+main{max-width:520px;max-height:900px;height:100%;margin:0 auto;padding:8px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+#top{flex:none}
 .scr{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+#top .scr:last-child{margin-bottom:0}
 .lab{font-size:12px;color:var(--mut);margin-bottom:4px}
-#inp{width:100%;font-size:22px;border:0;border-bottom:2px solid var(--acc);background:transparent;color:var(--fg);padding:4px 0;outline:none}
+#inp{width:100%;font-size:clamp(18px,5.5vw,24px);border:0;border-bottom:2px solid var(--acc);background:transparent;color:var(--fg);padding:4px 0;outline:none}
 #norm{font-size:13px;color:var(--mut);min-height:18px;margin-top:6px;word-break:break-all}
 #conv{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;min-height:8px}
 #conv span{background:var(--un);border-radius:8px;padding:3px 8px;font-size:13px}
-#ans{font-size:34px;font-weight:600;text-align:right;word-break:break-all;min-height:44px}
+#ans{font-size:clamp(26px,9vw,40px);font-weight:600;text-align:right;word-break:break-all;min-height:44px}
 #jpr{text-align:right;font-size:14px;color:var(--acc);min-height:18px}
 #hist{font-size:13px;color:var(--mut);margin-top:6px;max-height:64px;overflow-y:auto}
 #hist div{cursor:pointer;padding:1px 0}
-.g{display:grid;gap:6px;margin-bottom:6px}
+#keys{flex:1;min-height:380px;display:flex;flex-direction:column;gap:6px}
+#kf{flex:2}#kj{flex:1}#ku{flex:2}#kn{flex:5}
+.g{display:grid;gap:6px;margin:0;grid-auto-rows:1fr}
 .g5{grid-template-columns:repeat(5,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
-button{border:0;border-radius:9px;background:var(--btn);color:var(--fg);font-size:15px;padding:10px 2px;cursor:pointer}
+button{border:0;border-radius:9px;background:var(--btn);color:var(--fg);font-size:clamp(14px,4.4vw,20px);padding:0;min-height:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 button:active{filter:brightness(.9)}
-.op{background:var(--op)}.jp{background:var(--jp)}.un{background:var(--un);font-size:13px}.eq{background:var(--acc);color:#fff}
+.op{background:var(--op)}.jp{background:var(--jp)}.un{background:var(--un);font-size:clamp(12px,3.6vw,16px)}.eq{background:var(--acc);color:#fff}
+@media (max-height:720px){#hist{display:none}}
+@media (orientation:landscape) and (max-height:520px){main{max-width:none;max-height:none;flex-direction:row}#top{flex:1;overflow-y:auto}#keys{flex:1.3;min-height:0}}
 </style>
 </head>
 <body>
 <main>
+<div id="top">
 <div class="scr">
   <div class="lab">① 式入力(例:3億5千万 ÷ 2、5 km to mile、2 million + 3万)</div>
   <input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="3億5千万 + 2 million">
@@ -48,10 +55,13 @@ button:active{filter:brightness(.9)}
   <div id="jpr"></div>
   <div id="hist"></div>
 </div>
+</div>
+<div id="keys">
 <div class="g g5" id="kf"></div>
 <div class="g g6" id="kj"></div>
 <div class="g g6" id="ku"></div>
 <div class="g g4" id="kn"></div>
+</div>
 </main>
 <script>
 const U={length:{mm:.001,cm:.01,m:1,km:1000,inch:.0254,ft:.3048,yd:.9144,mile:1609.344,"尺":10/33},
